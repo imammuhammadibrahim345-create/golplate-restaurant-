@@ -1,0 +1,9 @@
+{
+  "name": "Goldplate Restaurant Marketplace",
+  "short_name": "Goldplate",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d0e10",
+  "theme_color": "#111111",
+  "description": "Discover and order food from local restaurants."
+}

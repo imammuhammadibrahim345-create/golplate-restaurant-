@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">\n  <meta name="apple-mobile-web-app-capable" content="yes">\n  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Discover local and international foods, restaurants and drinks with Goldplate Version 2.">
+  <title>GOLDPLATE V2 | Global Restaurant Marketplace</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">G</span><span>GOLD<span class="gold">PLATE</span></span></a>
+    <nav><a href="#discover">Discover</a><a href="#how">How it works</a><a href="#dashboard">Dashboard</a></nav>
+    <div class="top-actions"><span id="accountStatus" class="account-status" aria-live="polite"></span><button class="btn btn-outline" id="loginOpen">Log in</button><button class="btn btn-gold" id="registerOpen">Join marketplace</button><button class="btn btn-outline hidden" id="logoutButton">Log out</button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">KANO FOOD, ONE MARKETPLACE</p>
+        <h1>Your next great meal<br><span class="gold">is just a few taps away.</span></h1>
+        <p class="muted">Discover local restaurants, order your favourites and get meals delivered to your door.</p>
+        <div class="hero-actions"><a class="btn btn-gold" href="#discover">Explore restaurants</a><a class="text-link" href="#how">How it works →</a></div>
+        <div class="hero-stats"><div><strong>Local</strong><span>Kano restaurants</span></div><div><strong>Simple</strong><span>Easy ordering</span></div><div><strong>Secure</strong><span>Protected checkout</span></div></div>
+      </div>
+      <div class="hero-art"><div class="art-glow"></div><div class="food-plate">🍛</div><div class="floating-card"><span class="dot"></span><div><b>Freshly prepared</b><small>From local food partners</small></div></div></div>
+    </section>
+
+    <section class="section" id="discover">
+      <div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2>Find something delicious</h2></div><span class="muted">Starting in Kano, Nigeria</span></div>
+      <div class="search-row"><input id="searchInput" placeholder="Search food or restaurant..." aria-label="Search food or restaurant"><select id="categoryFilter" aria-label="Food category"><option value="">All categories</option><option>Rice & meals</option><option>Traditional</option><option>Grills</option><option>Fast food</option><option>Drinks</option></select><button class="btn btn-gold" id="searchBtn">Search</button></div>
+      <div class="chips"><button class="chip active" data-category="">All</button><button class="chip" data-category="Rice & meals">Rice & meals</button><button class="chip" data-category="Traditional">Traditional</button><button class="chip" data-category="Grills">Grills</button><button class="chip" data-category="Fast food">Fast food</button></div>
+      <div class="food-grid" id="foodGrid"></div>
+    </section>
+
+    <section class="section how-section" id="how">
+      <p class="eyebrow">HOW GOLDPLATE WORKS</p><h2>Good food. Clear steps.</h2>
+      <div class="steps"><article><span>01</span><h3>Choose</h3><p>Browse verified restaurant partners and their menus.</p></article><article><span>02</span><h3>Order</h3><p>Add meals to your cart and confirm your delivery details.</p></article><article><span>03</span><h3>Enjoy</h3><p>Follow your order status and receive your food.</p></article></div>
+    </section>
+
+    <section class="section dashboard-section hidden" id="dashboard">
+      <div class="section-heading"><div><p class="eyebrow">OPERATIONS CENTRE</p><h2>Marketplace dashboard preview</h2></div><span class="muted" id="workspaceRole">Private workspace</span></div>
+      <div class="dashboard-layout">
+        <aside class="side-nav" id="roleNav">
+          <button class="role-link selected" data-role="customer">Customer</button><button class="role-link" data-role="restaurant">Restaurant</button><button class="role-link" data-role="delivery">Delivery</button><button class="role-link" data-role="finance">Finance</button><button class="role-link" data-role="support">Support</button><button class="role-link" data-role="admin">Administrator</button>
+        </aside>
+        <div class="dashboard-content"><div class="dash-top"><div><small class="muted">WORKSPACE</small><h3 id="dashTitle">Customer dashboard</h3></div><span class="status-pill">DEMO PREVIEW</span></div><div class="metric-grid" id="metricGrid"></div><div class="dash-panel"><h4 id="panelTitle">Your recent activity</h4><div id="panelContent"></div></div>
+          <section id="adminTools" class="admin-tools hidden">
+            <h3>Administrator catalogue & payments</h3>
+            <p class="muted">Add food from any continent, update prices, and configure the payment instructions customers can see.</p>
+            <form id="foodAdminForm" class="admin-form">
+              <h4>Add a food item</h4>
+              <label>Restaurant<select id="foodRestaurant" required><option value="">Load approved restaurants</option></select></label>
+              <label>Food name<input id="foodName" required maxlength="160" placeholder="e.g. Sushi platter"></label>
+              <label>Description<input id="foodDescription" placeholder="Food details"></label>
+              <div class="admin-form-grid"><label>Continent<select id="foodContinent"><option>Africa</option><option>Asia</option><option>Europe</option><option>North America</option><option>South America</option><option>Oceania</option><option>Antarctica</option></select></label><label>Country<input id="foodCountry" value="Nigeria" required></label></div>
+              <div class="admin-form-grid"><label>Cuisine/category<input id="foodCuisine" value="Nigerian" required></label><label>Category<input id="foodCategory" value="Meals" required></label></div>
+              <div class="admin-form-grid"><label>Price<input id="foodPrice" type="number" min="0" step="0.01" required></label><label>Currency<input id="foodCurrency" value="NGN" maxlength="3" required></label></div>
+              <label>Food image URL (optional)<input id="foodImage" type="url" placeholder="https://... (optional)"></label><label>Or upload food photo<input id="foodImageFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+              <button class="btn btn-gold" type="submit">Add food to catalogue</button><p id="foodAdminMessage" class="form-note" role="status"></p>
+            </form>
+            <form id="paymentAdminForm" class="admin-form">
+              <h4>Add a customer payment option</h4>
+              <div class="admin-form-grid"><label>Display name<input id="payName" required placeholder="e.g. OPay transfer"></label><label>Type<input id="payType" required placeholder="bank_transfer / gateway"></label></div>
+              <div class="admin-form-grid"><label>Currency<input id="payCurrency" value="NGN" maxlength="3" required></label><label>Bank/provider name<input id="payBank" placeholder="OPay, PalmPay, bank name"></label></div>
+              <label>Account name<input id="payAccountName"></label><label>Account number<input id="payAccountNumber"></label><label>Customer instructions<textarea id="payInstructions" rows="2" placeholder="How customers should pay"></textarea></label>
+              <button class="btn btn-gold" type="submit">Save payment option</button><p id="paymentAdminMessage" class="form-note" role="status"></p>
+            </form>
+            <div class="admin-form"><h4>Existing food catalogue</h4><div id="adminFoodList"></div><h4>Customer payment options</h4><div id="adminPaymentList"></div></div>
+          </section></div>
+      </div>
+      <p class="fine-print" id="dashboardNote">Sign in to access the dashboard assigned to your account. Some sample figures are demonstration data.</p>
+    <button class="btn btn-outline hidden" id="passkeySetup" type="button">Enable fingerprint / face / device passkey</button>
+    </section>
+
+    <section class="cta"><div><p class="eyebrow">RESTAURANT PARTNERS</p><h2>Own a restaurant in Kano?</h2><p class="muted">Bring your menu online and manage orders from one place.</p></div><button class="btn btn-gold" id="partnerOpen">Register your restaurant</button></section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">G</span><span>GOLD<span class="gold">PLATE</span></span></a><p>© <span id="year"></span> Goldplate Marketplace. Built for local food businesses.</p><p class="muted">Demo brand name — confirm availability before commercial use.</p></footer>
+
+  <div class="modal hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card"><button class="close" id="modalClose" aria-label="Close">×</button><p class="eyebrow">GOLDPLATE ACCOUNT</p><h2 id="modalTitle">Sign in</h2>
+      <form id="authForm" novalidate>
+        <label id="nameField" class="hidden">Full name<input id="fullName" minlength="2" autocomplete="name" placeholder="Your name"></label>
+        <label>Email address<input id="email" required type="email" autocomplete="email" maxlength="255" placeholder="you@example.com"></label>
+        <label>Password<input id="password" required type="password" minlength="8" maxlength="72" autocomplete="current-password" placeholder="Enter your password"></label>
+        <label id="roleField" class="hidden">Account type<select id="accountRole"><option value="customer">Customer</option><option value="restaurant">Restaurant owner</option><option value="delivery">Delivery agent</option></select></label>
+        <button class="btn btn-gold full" id="authSubmit" type="submit">Sign in</button>
+        <div id="googleSignIn" class="google-signin"></div>
+        <button class="btn btn-outline full" id="passkeyLogin" type="button">Use fingerprint / face / device passkey</button>
+        <p class="form-note">Passkeys use your phone’s supported screen-lock, fingerprint or face verification. Set one up after signing in.</p>
+        <p class="form-note" id="authMessage" role="status" aria-live="polite">Sign in with your registered email and password.</p>
+        <p class="auth-switch" id="authSwitch">New here? <button type="button" id="switchAuthMode">Create an account</button></p>
+      </form>
+    </div>
+  </div>
+  <div class="cart-bar" id="cartBar"><span><b id="cartCount">0</b> items · <b id="cartTotal">₦0</b></span><button class="btn btn-gold" id="checkoutBtn">View order</button></div>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="config.js"></script>
+  <script src="scripts.js"></script>
+</body>
+</html>
