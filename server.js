@@ -136,5 +136,8 @@ app.patch("/api/admin/payment-methods/:id",auth,permit("admin"),asyncRoute(async
 app.delete("/api/admin/payment-methods/:id",auth,permit("admin"),asyncRoute(async(req,res)=>{const r=await pool.query("UPDATE payment_methods SET enabled=false,updated_at=NOW() WHERE id=$1 RETURNING id",[req.params.id]);if(!r.rowCount)return res.status(404).json({error:"Payment method not found."});res.json({disabled:true});}));
 
 app.use((err,req,res,next)=>{console.error(err);res.status(500).json({error:"Server error. Check server logs."});});
-const port=Number(process.env.PORT)||3000;
+if (require.main === module) {
+  app.listen(3000, () => console.log("Running"));
+}
+module.exports = app;
 app.listen(port,()=>console.log(`Goldplate server listening on http://localhost:${port}`));
